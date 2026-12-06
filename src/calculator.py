@@ -54,10 +54,28 @@ def fun4(x,y,z):
     Returns:
         int/float: Sum of x, y and z.
     """
+    if not (isinstance(x, (int, float)) and isinstance(y, (int, float)) and isinstance(z, (int, float))):
+        raise ValueError("All inputs must be numbers.")
     total_sum = x + y + z
     return total_sum
 
-
+def fun5(x,y):
+    """
+        Divides first number by second number.
+        Args:
+            x (int/float): First number.
+            y (int/float): Second number.
+        Returns:
+            float: Division of x by y.
+        Raises:
+        ValueError: If x or y is not a number.
+        ZeroDivisionError: If y is zero.
+        """
+    if not (isinstance(x, (int, float)) and isinstance(y, (int, float))):
+            raise ValueError("Both inputs must be numbers.")
+    if y!=0:
+        return x / y
+    raise ZeroDivisionError("Can't divide by 0")
 
 # f1_op = fun1(2,3)
 # f2_op = fun2(2,3)

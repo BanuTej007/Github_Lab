@@ -14,7 +14,6 @@ class TestCalculator(unittest.TestCase):
     def test_fun1(self):
         self.assertEqual(calculator.fun1(2, 3), 5)
         self.assertEqual(calculator.fun1(5, 0), 5)
-        
         self.assertEqual(calculator.fun1(-1, 1), 0)
         self.assertEqual(calculator.fun1(-1, -1), -2)
 
@@ -35,7 +34,18 @@ class TestCalculator(unittest.TestCase):
         self.assertEqual(calculator.fun4(5, 0, -1), 4)
         self.assertEqual(calculator.fun4(-1, -1, -1), -3)
         self.assertEqual(calculator.fun4(-1, -1, 100), 98)
+        with self.assertRaises(ValueError):
+            calculator.fun4(1, 2, "a")        
         
+    def test_fun5(self):
+        self.assertEqual(calculator.fun5(4,2),2)
+        self.assertEqual(calculator.fun5(10,100),0.1)
+        self.assertEqual(calculator.fun5(0,9),0)
+        with self.assertRaises(ZeroDivisionError):
+            calculator.fun5(9, 0)
+        with self.assertRaises(ValueError):
+            calculator.fun5("a", 2)
+
 
 
 if __name__ == '__main__':

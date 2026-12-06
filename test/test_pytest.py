@@ -25,6 +25,15 @@ def test_fun4():
     assert calculator.fun4(2, 3, 5) == 10
     assert calculator.fun4(5,0, -1) == 4
     assert calculator.fun4 (-1, -1, -1) == -3
-    
     assert calculator.fun4 (-1, -1, 100) == 98
+    with pytest.raises(ValueError):
+        calculator.fun4(1, 2, "a") 
     
+def test_fun5():
+    assert calculator.fun5(4,2) == 2
+    assert calculator.fun5(10,100) == 0.1
+    assert calculator.fun5(0,9) == 0
+    with pytest.raises(ZeroDivisionError):
+        calculator.fun5(9, 0)
+    with pytest.raises(ValueError):
+        calculator.fun5("a", 2)
